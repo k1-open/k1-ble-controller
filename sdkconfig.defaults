@@ -1,0 +1,39 @@
+# K1 BLE GATT — NimBLE defaults for K1 controller
+
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+
+# Single peripheral connection
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_MAX_BONDS=2
+CONFIG_BT_NIMBLE_MAX_CCCDS=4
+
+# MTU for OTA throughput (BLE 5.0 max)
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247
+
+# GAP defaults
+CONFIG_BT_NIMBLE_SVC_GAP_DEVICE_NAME="K1"
+CONFIG_BT_NIMBLE_SVC_GAP_APPEARANCE=0x0080
+
+# Extended advertising disabled — legacy advertising API is sufficient for K1.
+# Legacy API (ble_gap_adv_set_fields / ble_gap_adv_start) is NOT compatible
+# with CONFIG_BT_NIMBLE_EXT_ADV=y, which gates those functions behind
+# !MYNEWT_VAL(BLE_EXT_ADV) and returns BLE_HS_ENOTSUP.
+# CONFIG_BT_NIMBLE_EXT_ADV is not set
+
+# NimBLE host task stack size (default 4096)
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=4096
+
+# Log level: warning (reduce noise)
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+
+# OTA partition table (A/B scheme)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Flash size: 8MB for the current K1 reference configuration
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="8MB"
+
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_80=y
+CONFIG_ESP_WIFI_ENABLED=n

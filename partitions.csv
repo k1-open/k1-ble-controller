@@ -1,0 +1,9 @@
+# K1 A/B OTA partition table for 8MB flash
+# Offsets auto-calculated by ESP-IDF partition tool.
+# Name,     Type,  SubType,    Offset,     Size
+nvs,        data,  nvs,        ,           0x6000
+otadata,    data,  ota,        ,           0x2000
+phy_init,   data,  phy,        ,           0x1000
+factory,    app,   factory,    ,           0x1F0000
+ota_0,      app,   ota_0,      ,           0x1F0000
+ota_1,      app,   ota_1,      ,           0x1F0000
